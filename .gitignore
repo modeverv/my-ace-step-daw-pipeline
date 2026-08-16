@@ -1,0 +1,50 @@
+# ACE Music Workbench - .gitignore
+#
+# 方針: AGENTS.md の通り、生成物・モデル重み・upstreamの完全なソース、
+# 実行時の作業状態はGit管理しない。すべて `make bootstrap` / `make models` /
+# 通常のWorkbench利用で再生成できるものだけを除外している。
+
+# --- ローカル設定 (秘密鍵/パスなどを含みうる。テンプレートの .env.example は追跡する) ---
+.env
+.env.*
+!.env.example
+
+# --- upstream ACE-Step 1.5 (pin付きで make bootstrap が都度clone) ---
+/vendor/
+
+# --- Python仮想環境 (make bootstrap が再構築) ---
+/.venv-app/
+/.venv-pymss/
+
+# --- モデル重み (make models が取得。数十GB) ---
+/models/
+
+# --- 実行時の作業状態 (DB、参照音源、生成途中データ、per-jobログ、HFキャッシュ) ---
+/data/
+
+# --- 生成物の書き出し先 (再現可能な成果物。Gitには入れない) ---
+/output/
+
+# --- サービスログ・PID ---
+/logs/
+/.run/
+
+# --- Python 実行/ビルド キャッシュ ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# --- エディタ/OS ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- 一時ファイル (atomic write/exportの中間生成物) ---
+*.tmp
+*.part
+*.stage
+*.old

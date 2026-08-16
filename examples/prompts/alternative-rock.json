@@ -1,0 +1,15 @@
+{
+  "profile": "draft",
+  "prompt": "1990s Japanese alternative rock, 104 BPM, live acoustic drums with a dry snare, melodic picked electric bass, two distorted guitars with contrasting voicings, restrained verse and explosive chorus, slightly lo-fi room ambience, emotionally direct female vocal, no glossy EDM production",
+  "lyrics": "[Verse 1]\n窓の外に残る雨\n名前を呼ばないまま\n\n[Pre-Chorus]\n壊れた時計だけが\n昨日をまだ数えてる\n\n[Chorus]\nここにいると叫んでも\n夜は何も答えない\nそれでも朝を待つように\n消えない音を抱いている",
+  "vocal_language": "ja",
+  "duration": 60,
+  "bpm": 104,
+  "key_scale": "A Minor",
+  "time_signature": "4",
+  "batch_size": 2,
+  "use_random_seed": true,
+  "seed": -1,
+  "reference_strength": 0.2,
+  "audio_format": "wav"
+}

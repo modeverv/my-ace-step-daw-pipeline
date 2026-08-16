@@ -1,0 +1,31 @@
+[draft]
+label = "Draft / XL Turbo"
+model = "acestep-v15-xl-turbo"
+inference_steps = 8
+thinking = true
+use_cot_caption = true
+use_cot_language = true
+constrained_decoding = true
+lm_temperature = 0.90
+lm_top_p = 0.92
+description = "構成・seed・方向性を速く探索する。"
+
+[quality]
+label = "Quality / XL SFT"
+model = "acestep-v15-xl-sft"
+inference_steps = 50
+thinking = true
+use_cot_caption = true
+use_cot_language = true
+constrained_decoding = true
+lm_temperature = 0.85
+lm_top_p = 0.90
+description = "採用候補を品質優先で作る。"
+
+[limits]
+min_duration = 10
+max_duration = 600
+max_batch_size = 8
+default_duration = 60
+default_batch_size = 2
+default_reference_strength = 0.20

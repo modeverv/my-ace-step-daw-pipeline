@@ -1,0 +1,46 @@
+ACE Music Workbench for M4 Max
+Bundle version: 0.1.0
+Bundle validation date: 2026-08-17
+
+Purpose
+-------
+Local browser workflow for ACE-Step 1.5 music generation, exact
+MelBandRoformer4StemFTLarge four-stem separation through pymss/MLX, and
+DAW / ACE Studio handoff.
+
+Pinned runtime contracts
+------------------------
+ACE-Step ref: v0.1.8
+ACE-Step commit: dce621408bee8c31b4fcf4811682eb9359e1bc94
+ACE-Step dependency mode: upstream uv.lock, frozen
+Python: 3.12
+pymss: 2.1.3
+pymss model repository: SYH99999/MelBandRoformer4StemFTLarge
+pymss model revision: c51bfb54a06e2d96757aff4fd9345aa78a431727
+pymss checkpoint: MelBandRoformer4StemFTLarge.ckpt (original, not ver2.ckpt)
+Expected stems: drums, bass, other, vocals
+Export sample rate: 44100 Hz
+
+Archive contents
+----------------
+- Complete FastAPI/SQLite/vanilla-JS Workbench source
+- macOS Apple Silicon bootstrap, model, launch, stop, doctor, and smoke scripts
+- exact custom pymss model registration and validation tools
+- Codex instructions: AGENTS.md, openai.md, openai.plan.md, CODEX_PROMPT.md
+- unit tests and operational documentation
+- no model weights, generated audio, virtual environments, or upstream source tree
+
+Pre-archive validation
+----------------------
+- shell syntax: passed
+- Python compileall: passed
+- pytest: 22 passed
+- JavaScript syntax: passed
+- FastAPI TestClient contract: passed
+- Makefile parse: passed
+
+Target-machine validation still required
+-----------------------------------------
+Model download, ACE-Step MLX generation, pymss MLX separation, M4 Max timing,
+DAW import, Finder reveal, and ACE Studio launch must be measured on the target
+Mac. They are deliberately not claimed as completed by this archive build.

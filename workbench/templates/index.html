@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">LOCAL / M4 MAX / MLX</p>
+      <h1>ACE Music Workbench</h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="service-status" class="service-status unknown">確認中</span>
+      <button id="open-ace-studio" class="button secondary" type="button">ACE Studioを開く</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="section-heading">
+        <h2>Projects</h2>
+        <button id="new-project" class="icon-button" type="button" aria-label="新規プロジェクト">＋</button>
+      </div>
+      <nav id="project-list" class="project-list" aria-label="Projects"></nav>
+      <div class="sidebar-note">
+        <strong>保存先</strong>
+        <code>data/</code> は作業中、<code>output/</code> はDAW取り込み用です。
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="empty-state" class="panel empty-state">
+        <h2>プロジェクトを作成してください</h2>
+        <p>左上の＋から開始します。生成・分離・書き出しはすべて1ジョブずつ直列実行されます。</p>
+      </section>
+
+      <div id="project-workspace" hidden>
+        <section class="panel project-header">
+          <div>
+            <p class="eyebrow">CURRENT PROJECT</p>
+            <h2 id="project-name">—</h2>
+          </div>
+          <div class="reference-box">
+            <div>
+              <strong>Reference audio</strong>
+              <p id="reference-label">未設定</p>
+            </div>
+            <label class="button secondary file-button">
+              参照音源を選択
+              <input id="reference-file" type="file" accept=".wav,.flac,.mp3,.m4a,.aac,.ogg,.opus,.aif,.aiff">
+            </label>
+            <button id="delete-reference" class="button ghost danger" type="button" hidden>解除</button>
+          </div>
+          <audio id="reference-player" controls preload="metadata" hidden></audio>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ACE-STEP 1.5</p>
+              <h2>Generate</h2>
+            </div>
+            <span class="hint">Draftで探索 → 良いseedをQualityへ</span>
+          </div>
+
+          <form id="generation-form" class="generation-form">
+            <div class="field span-2">
+              <label for="prompt">Music prompt</label>
+              <textarea id="prompt" name="prompt" rows="5" placeholder="例: 90s alternative rock, live drums, melodic bass, Japanese female vocal, dynamic chorus..."></textarea>
+            </div>
+
+            <div class="field span-2">
+              <label for="lyrics">Lyrics</label>
+              <textarea id="lyrics" name="lyrics" rows="10" placeholder="[Verse 1]&#10;..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="profile">Profile</label>
+              <select id="profile" name="profile"></select>
+              <small id="profile-description"></small>
+            </div>
+
+            <div class="field">
+              <label for="duration">Duration (sec)</label>
+              <input id="duration" name="duration" type="number" min="10" max="600" step="1">
+            </div>
+
+            <div class="field">
+              <label for="bpm">BPM（空欄で自動）</label>
+              <input id="bpm" name="bpm" type="number" min="30" max="300" placeholder="auto">
+            </div>
+
+            <div class="field">
+              <label for="key-scale">Key / scale</label>
+              <input id="key-scale" name="key_scale" type="text" placeholder="C Major / Am">
+            </div>
+
+            <div class="field">
+              <label for="time-signature">Time signature</label>
+              <select id="time-signature" name="time_signature">
+                <option value="4">4/4</option>
+                <option value="3">3/4</option>
+                <option value="6">6/8</option>
+                <option value="2">2/4</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vocal-language">Vocal language</label>
+              <select id="vocal-language" name="vocal_language">
+                <option value="ja">Japanese</option>
+                <option value="en">English</option>
+                <option value="zh">Chinese</option>
+                <option value="ko">Korean</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="batch-size">Takes</label>
+              <input id="batch-size" name="batch_size" type="number" min="1" max="8" step="1">
+            </div>
+
+            <div class="field">
+              <label for="reference-strength">Reference strength</label>
+              <input id="reference-strength" name="reference_strength" type="number" min="0" max="1" step="0.05">
+              <small>ACE-Stepのaudio_cover_strength。スタイル参照の初期値は0.20。</small>
+            </div>
+
+            <div class="field seed-field">
+              <label class="check-label">
+                <input id="random-seed" name="use_random_seed" type="checkbox" checked>
+                Random seed
+              </label>
+              <input id="seed" name="seed" type="number" min="-1" max="2147483647" value="-1" disabled>
+            </div>
+
+            <div class="form-actions span-2">
+              <button id="generate-button" class="button primary" type="submit">候補を生成</button>
+              <span id="form-message" class="hint"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REVIEW / SEPARATE / EXPORT</p>
+              <h2>Candidates</h2>
+            </div>
+            <div class="candidate-filters" role="group" aria-label="Candidate filter">
+              <button class="filter active" data-filter="all" type="button">All</button>
+              <button class="filter" data-filter="starred" type="button">Starred</button>
+              <button class="filter" data-filter="kept" type="button">Kept</button>
+            </div>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SERIAL GPU QUEUE</p>
+              <h2>Jobs</h2>
+            </div>
+          </div>
+          <div id="job-list" class="job-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
